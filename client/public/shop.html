@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              raleway: ["Raleway", "sans-serif"],
+              "red-hat-display": ["Red Hat Display", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[#1f2025] font-raleway text-gray-900">
+    <div class="d p-12 bg-[#16171B] max-w-7xl mx-auto mt-12 rounded-[24px]">
+      <header
+        class="bg-[#16171B] shadow-sm sticky top-0 rounded-tl-[23px] rounded-tr-[23px] z-50"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex flex-shrink-0">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/05/Logo_text_white.png"
+                alt=""
+              />
+            </div>
+
+            <nav class="hidden md:block">
+              <div class="ml-10 flex items-baseline space-x-8">
+                <a
+                  class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  >Home</a
+                >
+                <a
+                  class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  >Pages</a
+                >
+                <a
+                  class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  >Blogs</a
+                >
+                <a
+                  class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  >Project</a
+                >
+                <a
+                  class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  >Contact</a
+                >
+              </div>
+            </nav>
+
+            <div class="hidden md:block">
+              <button
+                class="bg-white text-black font-bold px-6 py-2 rounded-lg hover:bg-blue-700 4 transition-colors"
+              >
+                Get started
+              </button>
+            </div>
+
+            <div class="md:hidden">
+              <button type="button" class="text-gray-500 hover:text-gray-600">
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto mt-12 pl-10 pr-10">
+        <div
+          class="w-64 h-[320px] p-4 bg-[#2B303B] text-white rounded-lg shadow"
+        >
+          <h3 class="text-lg font-semibold mb-4 border-b pb-2">Categories</h3>
+          <ul class="space-y-2">
+            <!-- Clothing with children -->
+            <li>
+              <div class="flex items-center justify-between">
+                <a class="text-white hover:text-blue-600 font-medium">
+                  Clothing
+                </a>
+                <button class="px-2 text-white hover:text-white">▸</button>
+              </div>
+              <ul class="ml-4 mt-2 space-y-1 border-l pl-3">
+                <li>
+                  <a class="text-white hover:text-blue-600"> Accessories </a>
+                </li>
+                <li>
+                  <a class="text-white hover:text-blue-600"> Hoodies </a>
+                </li>
+                <li>
+                  <a class="text-white hover:text-blue-600"> Tshirts </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Decor -->
+            <li>
+              <a class="text-white hover:text-blue-600 font-medium"> Decor </a>
+            </li>
+
+            <!-- Music -->
+            <li>
+              <a class="text-white hover:text-blue-600 font-medium"> Music </a>
+            </li>
+
+            <!-- Uncategorized -->
+            <li>
+              <a class="text-white hover:text-blue-600 font-medium">
+                Uncategorized
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="w-64 bg-[#2B303B] mt-3 rounded-lg shadow p-4 space-y-6">
+          <!-- Heading -->
+          <div
+            class="flex items-center text-white justify-between border-b pb-2 mb-2"
+          >
+            <h2 class="text-lg font-semibold">Filters</h2>
+            <a class="text-sm text-white flex items-center gap-1">
+              Reset all
+            </a>
+          </div>
+
+          <!-- Color Filter -->
+          <section>
+            <h3 class="text-md text-white font-medium mb-2">Color</h3>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Aqua Island
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Black
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Como
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Gainsboro
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Green Mist
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                White
+              </label>
+            </div>
+          </section>
+
+          <!-- Brand Filter -->
+          <section>
+            <h3 class="text-md text-white font-medium mb-2">Brand</h3>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Accessory
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Apple
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Laptop
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Loudspeaker
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                Samsung
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                T-shirt
+              </label>
+            </div>
+          </section>
+
+          <!-- Price Filter -->
+          <section>
+            <h3 class="text-md text-white font-medium mb-2">Price Range</h3>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                $0 – $200
+              </label>
+              <label class="flex items-center gap-2 text-white">
+                <input
+                  type="checkbox"
+                  class="w-4 h-4 text-white rounded border-gray-300"
+                />
+                $200 – $1000
+              </label>
+            </div>
+          </section>
+        </div>
+        <div
+          id="products-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 border border-gray-300 lg:grid-cols-3 gap-6"
+        >
+  
+        </div>
+
+        <div class="product">
+          <div class="w-[243px] h-[232px] rounded-lg relative overflow-hidden">
+            <!-- Первое изображение (по умолчанию) -->
+            <img
+              src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/09/Apple_Watch_01-600x600.webp"
+              class="w-full h-full object-cover transition-opacity duration-300"
+              alt="Image 1"
+            />
+
+            <!-- Второе изображение (появляется при ховере) -->
+            <img
+              src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/09/Apple_Watch_02.webp"
+              class="w-full h-full object-cover absolute top-0 left-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
+              alt="Image 2"
+            />
+          </div>
+
+          <h1 class="text-white mt-2">Apple Watch Series 6</h1>
+          <div class="price flex gap-2">
+            <p class="line-through text-gray-500 font-sans">$599.99</p>
+            <p class="text-[#ff0000] font-sans"> $450.00</p>
+          </div>
+
+          <div class="border border-white hover:bg-blue-700 ml-[208px]  relative top-[-40px] w-8 h-8 bg-black text-white rounded-full text-center p-1 text-[14px]"> <i class="ri-shopping-cart-line"></i></div>
+
+
+        </div>
+      </main>
+    </div>
+
+    <script src="../src/shop.js"></script>
+  </body>
+</html>
