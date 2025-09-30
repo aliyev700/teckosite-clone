@@ -28,8 +28,8 @@
     />
   </head>
 
-  <body class="bg-[#1f2025] font-raleway text-gray-900">
-    <div class="d p-12 bg-[#16171B] max-w-7xl mx-auto mt-12 rounded-[24px]">
+  <body class="bg-[#1f2025] font-raleway  text-gray-900">
+    <div class="d p-12 bg-[#16171B]  max-w-7xl mx-auto mt-12 rounded-[24px]">
       <header
         class="bg-[#16171B] shadow-sm sticky top-0 rounded-tl-[23px] rounded-tr-[23px] z-50"
       >
@@ -45,7 +45,7 @@
             <nav class="hidden md:block">
               <div class="ml-10 flex items-baseline space-x-8">
                 <a
-                  class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                  class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium"
                   >Home</a
                 >
                 <a
@@ -96,218 +96,382 @@
         </div>
       </header>
 
-      <main class="max-w-7xl mx-auto mt-12 pl-10 pr-10">
-        <div
-          class="w-64 h-[320px] p-4 bg-[#2B303B] text-white rounded-lg shadow"
-        >
-          <h3 class="text-lg font-semibold mb-4 border-b pb-2">Categories</h3>
-          <ul class="space-y-2">
-            <!-- Clothing with children -->
-            <li>
-              <div class="flex items-center justify-between">
-                <a class="text-white hover:text-blue-600 font-medium">
-                  Clothing
-                </a>
-                <button class="px-2 text-white hover:text-white">▸</button>
-              </div>
-              <ul class="ml-4 mt-2 space-y-1 border-l pl-3">
+      <main class="max-w-7xl mx-auto  pl-0 pr-1 sm:px-6 lg:px-3">
+
+
+        <div class="products flex  ">
+
+          <div class="flex-col">
+
+            <div
+              class="w-64 h-[320px] p-4 bg-[#2B303B] text-white rounded-lg shadow"
+            >
+              <h3 class="text-lg font-semibold mb-4 border-b pb-2">Categories</h3>
+              <ul class="space-y-2">
+                <!-- Clothing with children -->
                 <li>
-                  <a class="text-white hover:text-blue-600"> Accessories </a>
+                  <div class="flex items-center justify-between">
+                    <a class="text-white hover:text-blue-600 font-medium">
+                      Clothing
+                    </a>
+                    <button class="px-2 text-white hover:text-white">▸</button>
+                  </div>
+                  <ul class="ml-4 mt-2 space-y-1 border-l pl-3">
+                    <li>
+                      <a id="accessories-btn" class="text-white hover:text-blue-600"> Accessories </a>
+                    </li>
+                    <li>
+                      <a class="text-white hover:text-blue-600"> Hoodies </a>
+                    </li>
+                    <li>
+                      <a class="text-white hover:text-blue-600"> Tshirts </a>
+                    </li>
+                  </ul>
                 </li>
+    
+           
                 <li>
-                  <a class="text-white hover:text-blue-600"> Hoodies </a>
+                  <a class="text-white hover:text-blue-600 font-medium"> Decor </a>
                 </li>
+    
                 <li>
-                  <a class="text-white hover:text-blue-600"> Tshirts </a>
+                  <a class="text-white hover:text-blue-600 font-medium"> Music </a>
+                </li>
+    
+                
+                <li>
+                  <a class="text-white hover:text-blue-600 font-medium">
+                    Uncategorized
+                  </a>
                 </li>
               </ul>
-            </li>
-
-            <!-- Decor -->
-            <li>
-              <a class="text-white hover:text-blue-600 font-medium"> Decor </a>
-            </li>
-
-            <!-- Music -->
-            <li>
-              <a class="text-white hover:text-blue-600 font-medium"> Music </a>
-            </li>
-
-            <!-- Uncategorized -->
-            <li>
-              <a class="text-white hover:text-blue-600 font-medium">
-                Uncategorized
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="w-64 bg-[#2B303B] mt-3 rounded-lg shadow p-4 space-y-6">
-          <!-- Heading -->
-          <div
-            class="flex items-center text-white justify-between border-b pb-2 mb-2"
-          >
-            <h2 class="text-lg font-semibold">Filters</h2>
-            <a class="text-sm text-white flex items-center gap-1">
-              Reset all
-            </a>
+            </div>
+    
+            <div class="w-64 bg-[#2B303B] mt-3 rounded-lg shadow p-4 space-y-6">
+            
+              <div
+                class="flex items-center text-white justify-between border-b pb-2 mb-2"
+              >
+                <h2 class="text-lg font-semibold">Filters</h2>
+                <a class="text-sm text-white flex items-center gap-1">
+                  Reset all
+                </a>
+              </div>
+    
+             
+              <section>
+                <h3 class="text-md text-white font-medium mb-2">Color</h3>
+                <div class="space-y-2">
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Aqua Island
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Black
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Como
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Gainsboro
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Green Mist
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    White
+                  </label>
+                </div>
+              </section>
+    
+             
+              <section>
+                <h3 class="text-md text-white font-medium mb-2">Brand</h3>
+                <div class="space-y-2">
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Accessory
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Apple
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Laptop
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Loudspeaker
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    Samsung
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    T-shirt
+                  </label>
+                </div>
+              </section>
+    
+            
+              <section>
+                <h3 class="text-md text-white font-medium mb-2">Price Range</h3>
+                <div class="space-y-2">
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    $0 – $200
+                  </label>
+                  <label class="flex items-center gap-2 text-white">
+                    <input
+                      type="checkbox"
+                      class="w-4 h-4 text-white rounded border-gray-300"
+                    />
+                    $200 – $1000
+                  </label>
+                </div>
+              </section>
+            </div>
+    
           </div>
-
-          <!-- Color Filter -->
-          <section>
-            <h3 class="text-md text-white font-medium mb-2">Color</h3>
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Aqua Island
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Black
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Como
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Gainsboro
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Green Mist
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                White
-              </label>
-            </div>
-          </section>
-
-          <!-- Brand Filter -->
-          <section>
-            <h3 class="text-md text-white font-medium mb-2">Brand</h3>
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Accessory
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Apple
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Laptop
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Loudspeaker
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                Samsung
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                T-shirt
-              </label>
-            </div>
-          </section>
-
-          <!-- Price Filter -->
-          <section>
-            <h3 class="text-md text-white font-medium mb-2">Price Range</h3>
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                $0 – $200
-              </label>
-              <label class="flex items-center gap-2 text-white">
-                <input
-                  type="checkbox"
-                  class="w-4 h-4 text-white rounded border-gray-300"
-                />
-                $200 – $1000
-              </label>
-            </div>
-          </section>
-        </div>
-        <div
-          id="products-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 border border-gray-300 lg:grid-cols-3 gap-6"
-        >
   
+  
+          <div
+            id="products-grid"
+            class="flex flex-wrap gap-1 "
+          >
+    
+          </div>
         </div>
 
-        <div class="product">
-          <div class="w-[243px] h-[232px] rounded-lg relative overflow-hidden">
-            <!-- Первое изображение (по умолчанию) -->
-            <img
-              src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/09/Apple_Watch_01-600x600.webp"
-              class="w-full h-full object-cover transition-opacity duration-300"
-              alt="Image 1"
-            />
 
-            <!-- Второе изображение (появляется при ховере) -->
-            <img
-              src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/09/Apple_Watch_02.webp"
-              class="w-full h-full object-cover absolute top-0 left-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
-              alt="Image 2"
-            />
-          </div>
-
-          <h1 class="text-white mt-2">Apple Watch Series 6</h1>
-          <div class="price flex gap-2">
-            <p class="line-through text-gray-500 font-sans">$599.99</p>
-            <p class="text-[#ff0000] font-sans"> $450.00</p>
-          </div>
-
-          <div class="border border-white hover:bg-blue-700 ml-[208px]  relative top-[-40px] w-8 h-8 bg-black text-white rounded-full text-center p-1 text-[14px]"> <i class="ri-shopping-cart-line"></i></div>
-
-
-        </div>
+        
       </main>
-    </div>
+      
+      
+      <footer id="contact" class="  bg-gray-900 text-white py-16">
+        <div class="overflow-hidden mb-20  py-10">
+              <div class="flex bg-blue-700 animate-scroll whitespace-nowrap">
+              
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/amplitude_logo_1.png"
+                alt="Amplitude"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/sisyphus_logo.png"
+                alt="Sisyphus"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/layers_logo.png"
+                alt="Layers"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/productboard_logo.png"
+                alt="Productboard"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/atlassian_logo.png"
+                alt="Atlassian"
+                class="h-16"
+              />
+                </div>
+            
+               
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/amplitude_logo_1.png"
+                alt="Amplitude"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/sisyphus_logo.png"
+                alt="Sisyphus"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/layers_logo.png"
+                alt="Layers"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/productboard_logo.png"
+                alt="Productboard"
+                class="h-16"
+              />
+                </div>
+                <div class="flex-shrink-0 px-6">
+              <img
+                src="https://demo.7iquid.com/tecko/wp-content/uploads/2024/08/atlassian_logo.png"
+                alt="Atlassian"
+                class="h-16"
+              />
+                </div>
+              </div>
+            </div>
+            
+            <style>
+            @keyframes scroll {
+            0% {
+              transform: translateX(0);
+            }
+            100% {
+              transform: translateX(-50%);
+            } 
+            }
+            
+            .animate-scroll {
+              animation: scroll 1s linear infinite;
+            }
+            </style>
+          
+          <section class=". py-20 bg-blue-600">
+               <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                   <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                       You have request?
+                   </h2>
+                   <p class="text-xl text-blue-100 mb-8">
+                       Get in touch with us for your digital transformation needs
+                   </p>
+             <button
+               onclick="return false;"
+               class="bg-white text-blue-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors"
+             >
+                       Contact Us
+                   </button>
+               </div>
+           </section>
+            <div class="max-w-7xl mt-20 mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Tecko</h3>
+                        <p class="text-gray-400 mb-4">
+                We revolutionize industries with dynamic digital solutions,
+                tailored to meet contemporary demands.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" onclick="return false;" class="text-gray-400 hover:text-white">Facebook</a>
+                            <a href="#" onclick="return false;" class="text-gray-400 hover:text-white">Instagram</a>
+                            <a href="#" onclick="return false;" class="text-gray-400 hover:text-white">LinkedIn</a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Services</h4>
+                        <ul class="space-y-2 text-gray-400">
+                <li>
+                  <a href="#" onclick="return false;" class="hover:text-white">IT Consultations</a>
+                </li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Data Security</a></li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Blockchain</a></li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">AI Chatbot</a></li>
+                <li>
+                  <a href="#" onclick="return false;" class="hover:text-white">Game Development</a>
+                </li>
+                <li>
+                  <a href="#" onclick="return false;" class="hover:text-white">Virtual Reality</a>
+                </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Home</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Pages</a></li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Blogs</a></li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Projects</a></li>
+                            <li><a href="#" onclick="return false;" class="hover:text-white">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                        <div class="space-y-2 text-gray-400">
+                            <p>58 Howard, San Francisco CA 411</p>
+                            <p>contact@Tecko.co</p>
+                            <p>fax@Tecko.co</p>
+                            <p>Mon - Sat: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+          <div
+            class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400"
+          >
+            <p>
+              &copy; 2024 Tecko. All rights reserved. | Privacy Policy | Terms
+              of Services
+            </p>
+                </div>
+            </div>
+        </footer>
+
+      </div>
+
+
 
     <script src="../src/shop.js"></script>
   </body>
