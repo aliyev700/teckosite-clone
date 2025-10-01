@@ -1,47 +1,26 @@
 
 
+
+
 function getImageUrl(img) {
   const placeholder = "https://via.placeholder.com/243x232";
-  if (!img) return placeholder;
-
-  const attr = img.formats || {};
-  if (attr.medium?.url) return `http://localhost:1337${attr.medium.url}`;
-  if (img.url) return `http://localhost:1337${img.url}`;
-  return placeholder;
+  if (!img || !img.url) return placeholder;
+  return `http://localhost:1337${img.url}`;
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("products-grid");
 
-
   async function loadProducts(category = "") {
     try {
       let url = "http://localhost:1337/api/products?populate=*";
 
-     
-      if (category) {
-       
-      let productsToRender = data;
-
-
-if (category) {
-  productsToRender = data.filter(item => {
-    const catAttrs = item.attributes.category?.data?.attributes || {};
-    
-    const catName = Object.keys(catAttrs).find(k => typeof catAttrs[k] === "string");
-    return catAttrs[catName] === category;
-  });
-}
-
-
-
-      }
-
-
-      console.log("Запрос Strapi:", url); 
+      console.log("Запрос Strapi:", url);
 
       const res = await fetch(url);
       const { data } = await res.json();
+
+      console.log("Ответ Strapi:", data); // 👈 посмотри в консоли
 
       if (!data || data.length === 0) {
         container.innerHTML =
@@ -55,17 +34,16 @@ if (category) {
           const price = Number(item.price) || 0;
           const oldprice = Number(item.oldprice) || 0;
 
+          // image и hoverimage у тебя — это объект { id, url, ... }
           const img1 = getImageUrl(item.image);
           const img2 = getImageUrl(item.hoverimage);
 
-         
-
           return `
 <div class="product flex flex-col relative p-3 rounded-lg">
-  <div class="relative w-[273px] h-[322px] rounded-lg overflow-hidden group">
+  <a href="product.html?id=${item.id}" class="relative w-[273px] h-[322px] rounded-lg overflow-hidden group block">
     <img src="${img1}" class="w-full h-full object-cover transition-opacity duration-300" alt="${title}" />
     <img src="${img2}" class="w-full h-full object-cover absolute top-0 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" alt="${title}" />
-  </div>
+  </a>
   <div class="absolute bottom-[24px] right-[15px] w-8 h-8 bg-black text-white rounded-full flex items-center justify-center hover:bg-blue-700 cursor-pointer">
     <i class="ri-shopping-cart-line"></i>
   </div>
@@ -89,12 +67,10 @@ if (category) {
     }
   }
 
-  
   loadProducts();
 
-  
   document.getElementById("accessories-btn").addEventListener("click", (e) => {
     e.preventDefault();
-    loadProducts("Accessories"); 
+    loadProducts("Accessories");
   });
 });

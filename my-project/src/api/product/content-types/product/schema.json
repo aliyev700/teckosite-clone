@@ -45,6 +45,12 @@
       "relation": "manyToOne",
       "target": "api::category.category",
       "inversedBy": "products"
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::reviewk.reviewk",
+      "mappedBy": "product"
     }
   }
 }
