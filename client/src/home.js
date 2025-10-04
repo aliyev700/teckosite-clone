@@ -1,5 +1,5 @@
 window.addEventListener("load", () => {
-    // последовательное появление
+
     setTimeout(() => {
       document.getElementById("hero-title").classList.add("opacity-100", "translate-y-0");
     }, 100);
@@ -23,7 +23,7 @@ window.addEventListener("load", () => {
     document.getElementById("hero-number").classList.add("opacity-100", "translate-y-0");
   }, 900);
   window.addEventListener("load", () => {
-    // делаем последовательное появление
+
     setTimeout(() => {
       document.getElementById("hero-title").classList.add("opacity-100", "translate-y-0");
     }, 100);
@@ -37,7 +37,7 @@ window.addEventListener("load", () => {
     }, 900);
   });
 
-     // Simple mobile menu toggle
+
      document.addEventListener('DOMContentLoaded', function() {
         const mobileMenuButton = document.querySelector('[data-mobile-menu-button]');
         const mobileMenu = document.querySelector('[data-mobile-menu]');
@@ -55,14 +55,14 @@ window.addEventListener("load", () => {
         counters.forEach(counter => {
           const from = parseInt(counter.getAttribute('data-from'));
           const to = parseInt(counter.getAttribute('data-to'));
-          const duration = 2000; // Длительность анимации в мс
+          const duration = 2000; 
           let start = null;
     
           function step(timestamp) {
             if (!start) start = timestamp;
             const progress = timestamp - start;
             const value = Math.min(Math.floor(from + (to - from) * (progress / duration)), to);
-            counter.textContent = value.toLocaleString(); // Добавляем разделители тысяч
+            counter.textContent = value.toLocaleString(); 
             if (progress < duration) {
               requestAnimationFrame(step);
             } else {
@@ -74,7 +74,6 @@ window.addEventListener("load", () => {
         });
       }
     
-      // Запускаем анимацию при загрузке страницы
       window.addEventListener('load', animateCounters);
     
 
@@ -94,7 +93,7 @@ window.addEventListener("load", () => {
 
       function blogCardWidth() {
         const first = blogTrack?.querySelector('article');
-        return first ? first.getBoundingClientRect().width + 24 : 400; // 24 = gap
+        return first ? first.getBoundingClientRect().width + 24 : 400;
       }
       blogPrev?.addEventListener('click', () => 
         blogTrack.scrollBy({ left: -blogCardWidth(), behavior: 'smooth' })
@@ -110,7 +109,7 @@ window.addEventListener("load", () => {
 
       function cardWidth() {
         const first = track?.querySelector("a");
-        return first ? first.getBoundingClientRect().width + 24 : 400; // 24 = gap
+        return first ? first.getBoundingClientRect().width + 24 : 400; 
       }
       prev?.addEventListener("click", () =>
         track.scrollBy({ left: -cardWidth(), behavior: "smooth" })

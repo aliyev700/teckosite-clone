@@ -1,30 +1,26 @@
 
-
-
-
-
 function getImageUrl(img) {
   if (!img || !img.url) return "https://via.placeholder.com/400";
-  return `http://10.0.23.78:1337${img.url}`;
+  return `http://localhost:1337${img.url}`;
 }
 
 
 async function loadReviews(productId) {
   try {
-    const res = await fetch(`http://10.0.23.78:1337/api/reviewks?filters[product][id][$eq]=${productId}`);
+    const res = await fetch(`http://localhost:1337/api/reviewks?filters[product][id][$eq]=${productId}`);
     const json = await res.json();
 
     const reviewsList = document.getElementById("reviews-list");
     if (!reviewsList) return;
 
-    reviewsList.innerHTML = ""; // очищаем перед загрузкой
+    reviewsList.innerHTML = "";
 
     json.data.forEach(review => {
       const div = document.createElement("div");
       div.className = "bg-gray-700 p-4 rounded-md";
       div.innerHTML = `
-        <p class="font-semibold text-gray-200">${review.attributes.name}</p>
-        <p class="text-gray-300">${review.attributes.text}</p>
+        <p class="font-semibold text-gray-200">${review.name || "Аноним"}</p>
+        <p class="text-gray-300">${review.text}</p>
       `;
       reviewsList.appendChild(div);
     });
@@ -33,7 +29,7 @@ async function loadReviews(productId) {
   }
 }
 
-// --- Главная функция загрузки товара ---
+
 async function loadProduct() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -43,7 +39,7 @@ async function loadProduct() {
   }
 
   try {
-    const res = await fetch(`http://10.0.23.78:1337/api/products?populate=*`);
+    const res = await fetch(`http://localhost:1337/api/products?populate=*`);
     const json = await res.json();
 
     if (!json.data || json.data.length === 0) {
@@ -63,7 +59,7 @@ async function loadProduct() {
     const img1 = getImageUrl(product.image);
     const img2 = getImageUrl(product.hoverimage);
 
-    // --- HTML товара + отзывы ---
+   
     document.getElementById("product").innerHTML = `
       <div class="bg-gray-800 p-6 rounded-lg shadow-lg flex flex-col md:flex-row gap-6">
         <div class="flex flex-col gap-4">
@@ -72,7 +68,7 @@ async function loadProduct() {
         </div>
         <div class="flex-1 relative w-full md:w-1/2 h-100 rounded-lg">
           <img src="${img1}" alt="${title}" class="rounded-lg w-full h-full object-cover">
-          <img src="${img2}" alt="${title}" class="rounded-lg w-full h-full object-cover absolute top-0 left-0 opacity-0 hover:opacity-100">
+          <img src="${img2}" alt="${title}" class="rounded-lg w-full h-full object-cover absolute top-0 left-0 opacity-0 hover:opacity-100 transition-opacity">
         </div>
         <div class="flex-1 flex flex-col justify-between">
           <div>
@@ -82,18 +78,14 @@ async function loadProduct() {
               <p class="text-red-500 text-2xl font-bold">$${price}</p>
             </div>
 
-            <form class="cart mt-4">
-              <div class="quantity mb-4">
-                <label for="quantity_${id}" class="block mb-1 text-sm font-medium text-gray-200">QTY</label>
-                <div class="flex items-center border rounded-md overflow-hidden w-max">
-                  <button type="button" class="px-3 py-1 bg-gray-700 text-gray-200 hover:bg-gray-600 quantity-down">-</button>
-                  <input type="number" id="quantity_${id}" name="quantity" value="1" min="1" step="1" class="w-16 text-center border-l border-r bg-gray-800 text-white focus:outline-none">
-                  <button type="button" class="px-3 py-1 bg-gray-700 text-gray-200 hover:bg-gray-600 quantity-up">+</button>
-                </div>
+            <div class="quantity mb-4">
+              <label for="quantity_${id}" class="block mb-1 text-sm font-medium text-gray-200">QTY</label>
+              <div class="flex items-center border rounded-md overflow-hidden w-max">
+                <button type="button" class="px-3 py-1 bg-gray-700 text-gray-200 hover:bg-gray-600 quantity-down">-</button>
+                <input type="number" id="quantity_${id}" value="1" min="1" step="1" class="w-16 text-center border-l border-r bg-gray-800 text-white focus:outline-none">
+                <button type="button" class="px-3 py-1 bg-gray-700 text-gray-200 hover:bg-gray-600 quantity-up">+</button>
               </div>
-
-              <button type="submit" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-md transition-colors">Add to cart</button>
-            </form>
+            </div>
           </div>
 
           <a href="shop.html" class="inline-block mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg w-fit">⬅ Назад в магазин</a>
@@ -130,50 +122,30 @@ async function loadProduct() {
       });
     });
 
-    // --- Загрузка отзывов ---
+
     loadReviews(Number(id));
 
-    // --- Добавление нового отзыва ---
+ 
     const reviewForm = document.getElementById("review-form");
     reviewForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("review-name").value.trim();
-      const text = document.getElementById("review-text").value.trim();
-      if (!name || !text) return;
+      const name = document.getElementById("review-name").value;
+      const text = document.getElementById("review-text").value;
+      if (!text) return alert("Введите текст отзыва!");
 
       try {
-        const res = await fetch("http://10.0.23.78:1337/api/reviewks", {
+        await fetch(`http://localhost:1337/api/reviewks`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({
-  data: {
-    name: name,
-    text: text,
-    product: {
-      connect: [Number(id)]
-    }
-  }
-})
-
+          body: JSON.stringify({
+            data: { name, text, product: id }
+          })
         });
-
-        if (!res.ok) throw new Error("Ошибка сервера");
-
-        const json = await res.json();
-        if (json.data) {
-          const reviewsList = document.getElementById("reviews-list");
-          const div = document.createElement("div");
-          div.className = "bg-gray-700 p-4 rounded-md";
-          div.innerHTML = `
-            <p class="font-semibold text-gray-200">${name}</p>
-            <p class="text-gray-300">${text}</p>
-          `;
-          reviewsList.prepend(div);
-          reviewForm.reset();
-        }
+        document.getElementById("review-name").value = "";
+        document.getElementById("review-text").value = "";
+        loadReviews(Number(id)); 
       } catch (err) {
-        console.error("Ошибка добавления отзыва:", err);
-        alert("Не удалось добавить отзыв. Проверьте консоль и настройки Strapi.");
+        console.error("Ошибка отправки отзыва:", err);
       }
     });
 
@@ -183,8 +155,9 @@ async function loadProduct() {
   }
 }
 
-// --- Запуск после загрузки страницы ---
+
 document.addEventListener("DOMContentLoaded", loadProduct);
+
 
 
 

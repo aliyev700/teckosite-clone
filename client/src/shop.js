@@ -20,7 +20,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       const res = await fetch(url);
       const { data } = await res.json();
 
-      console.log("Ответ Strapi:", data); // 👈 посмотри в консоли
 
       if (!data || data.length === 0) {
         container.innerHTML =
@@ -34,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           const price = Number(item.price) || 0;
           const oldprice = Number(item.oldprice) || 0;
 
-          // image и hoverimage у тебя — это объект { id, url, ... }
+         
           const img1 = getImageUrl(item.image);
           const img2 = getImageUrl(item.hoverimage);
 
